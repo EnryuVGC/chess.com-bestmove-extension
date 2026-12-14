@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { margin: 0; width: 240px; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+             background: #262522; color: #ecebe8; }
+      header { padding: 8px 10px; border-bottom: 1px solid #3d3b37; font-size: 12px; font-weight: 600; color: #a09d96; }
+      main { padding: 10px; display: grid; gap: 8px; }
+      .row { display: flex; align-items: center; gap: 8px; }
+      .k { font-size: 12px; color: #a09d96; width: 64px; flex: none; }
+      select { flex: 1; min-width: 0; background: #2f2e2a; color: #ecebe8; border: 1px solid #3d3b37;
+               border-radius: 4px; padding: 3px 4px; font-size: 12px; }
+      input[type=range] { flex: 1; min-width: 0; margin: 0; accent-color: #8fbf5a; }
+      .val { font-size: 12px; color: #a09d96; width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+      label.check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a09d96; }
+      label.check input { accent-color: #8fbf5a; margin: 0; }
+      hr { border: 0; border-top: 1px solid #3d3b37; margin: 2px 0; width: 100%; }
+      button { padding: 5px 0; border: 1px solid #5d7f37; border-radius: 4px; background: #4e6b2e;
+               color: #ecebe8; font-size: 12px; cursor: pointer; }
+      button:hover { background: #587834; }
+      .note { font-size: 11px; color: #75726c; }
+    </style>
+  </head>
+  <body>
+    <header>Eclipse Chess</header>
+    <main>
+      <label class="check"><input type="checkbox" id="enabled" /> Show panel</label>
+      <div class="row"><span class="k">Strength</span><select id="strength"></select></div>
+      <div class="row">
+        <span class="k">Limit by</span>
+        <select id="searchMode">
+          <option value="time">Time</option>
+          <option value="depth">Depth</option>
+        </select>
+      </div>
+      <div class="row" id="timeRow">
+        <span class="k">Time</span><input type="range" id="movetime" min="200" max="4000" step="100" />
+        <span class="val" id="movetimeVal"></span>
+      </div>
+      <div class="row" id="depthRow">
+        <span class="k">Depth</span><input type="range" id="depth" min="6" max="30" step="1" />
+        <span class="val" id="depthVal"></span>
+      </div>
+      <div class="row">
+        <span class="k">Lines</span><input type="range" id="multipv" min="1" max="5" step="1" />
+        <span class="val" id="multipvVal"></span>
+      </div>
+      <hr />
+      <label class="check"><input type="checkbox" id="auto" /> Analyse automatically</label>
+      <label class="check"><input type="checkbox" id="onlyMyTurn" /> Only on my move</label>
+      <label class="check"><input type="checkbox" id="arrows" /> Show arrows</label>
+      <button id="analyse">Analyse</button>
+      <div class="note" id="engineNote"></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

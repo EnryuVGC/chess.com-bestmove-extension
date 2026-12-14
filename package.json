@@ -1,0 +1,16 @@
+{
+  "name": "eclipse-chess-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that suggests the best move on chess.com using a local Stockfish WASM engine.",
+  "scripts": {
+    "test": "node tests/board.test.js && node tests/overlay.test.js && node tests/settle.test.js && node tests/engine.test.js",
+    "test:board": "node tests/board.test.js",
+    "test:overlay": "node tests/overlay.test.js",
+    "test:settle": "node tests/settle.test.js",
+    "test:engine": "node tests/engine.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

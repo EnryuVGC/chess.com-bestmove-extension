@@ -1,0 +1,6 @@
+{
+  "entry": "stockfish-19-lite-single.js",
+  "name": "Stockfish 19 Lite (single-threaded WASM)",
+  "maxThreads": 1,
+  "eloRange": [1320, 3190]
+}
